@@ -44,3 +44,6 @@ models/Modelfile.*.tmp
 .playwright-mcp/
 ci_runs/
 .venv-redteam/
+
+# launch video build (large media)
+brag-output*/
