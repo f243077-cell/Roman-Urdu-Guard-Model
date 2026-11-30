@@ -34,6 +34,11 @@ jobs:
           flutter build web --release --base-href /Roman-Urdu-Guard-Model/ \
             --dart-define=GUARD_URL=/guard --dart-define=DEMO_URL=/demo \
             --dart-define=API_BASE=${{ vars.API_BASE }}   # always-on backend (D62); empty: only ?api= works
+          # GitHub Pages lets browsers cache files for 10 minutes; a version tag makes a reload fetch the new build (D67).
+          v="${GITHUB_SHA::7}"
+          sed -i "s|\"mainJsPath\":\"main.dart.js\"|\"mainJsPath\":\"main.dart.js?v=$v\"|" build/web/flutter_bootstrap.js
+          sed -i "s|flutter_bootstrap.js\"|flutter_bootstrap.js?v=$v\"|" build/web/index.html
+          grep -q "main.dart.js?v=$v" build/web/flutter_bootstrap.js && grep -q "flutter_bootstrap.js?v=$v" build/web/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: flutter_app/build/web
