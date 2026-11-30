@@ -53,7 +53,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           child: SectionIntro(
             eyebrow: 'Help centre chat · guard on',
             title: 'Ask the shop anything.',
-            copy: 'Answers come only from the help documents and cite them. Every step streams in as the pipeline runs.',
+            copy: 'This bot is the help desk of Noorbagh Electronics, a made-up shop that sells fans, coolers, power banks, '
+                'solar lanterns and LED bulbs. Ask about refunds, warranty, delivery, payment, stores or products, or try '
+                'an attack: the guard checks every step. Answers come only from the help documents and cite them.',
           ),
         ),
         if (turns.isNotEmpty) PillButton(label: 'Clear', kind: PillKind.quiet, dense: true, onPressed: chat.clear),
