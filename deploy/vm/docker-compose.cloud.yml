@@ -14,6 +14,8 @@ services:
   demo-rag:
     ports: !reset []
     restart: unless-stopped
+    environment:
+      ALLOW_GUARD_TOGGLE: "true"   # the Compare tab runs each question with guard=off and guard=on (D66)
   proxy:
     profiles: ["demo"]
     image: python:3.12-slim
